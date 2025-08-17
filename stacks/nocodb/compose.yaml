@@ -1,0 +1,10 @@
+version: "3.3"
+services:
+  nocodb:
+    container_name: noco
+    volumes:
+      - ./nocodb/sqlite/data:/usr/app/data
+    ports:
+      - 7000:8080
+    image: nocodb/nocodb:latest
+networks: {}

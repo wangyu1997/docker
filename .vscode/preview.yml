@@ -1,0 +1,10 @@
+# .vscode/preview.yml
+autoOpen: false # 打开工作空间时是否自动开启所有应用的预览
+apps:
+  - port: 5678 # 应用的端口
+    run: docker compose up -d && sleep 6 # 应用的启动命令
+    root: /workspace/dockge # 应用的启动目录
+    name: dockge一键部署平台 # 应用名称
+    description: dockge一键部署docker应用 # 应用描述
+    autoOpen: true # 打开工作空间时是否自动启动预览（优先级高于根级 autoOpen）
+    autoPreview: true # 检测到端口后是否自动查看web预览

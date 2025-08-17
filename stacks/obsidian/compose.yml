@@ -1,0 +1,20 @@
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: obsidian
+    security_opt:
+      - seccomp:unconfined #optional
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Aisa/Shanghai
+      - CUSTOM_USER=${user}
+      - PASSWORD=${password}
+      - TITLE=ai来事
+    volumes:
+      - ./obsidian/config:/config
+    ports:
+      - 4000:3000
+    shm_size: 0.5gb
+    restart: unless-stopped
+networks: {}

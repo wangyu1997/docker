@@ -1,0 +1,20 @@
+services:
+  wps-office:
+    image: lscr.io/linuxserver/wps-office:chinese
+    container_name: wps-office-cn
+    security_opt:
+      - seccomp:unconfined #optional
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - CUSTOM_USER=${user}
+      - PASSWORD=${password}
+      - TITLE=ai来事
+    volumes:
+      - ./data/config:/config
+    ports:
+      - 3100:3000
+    shm_size: 0.5gb
+    restart: unless-stopped
+networks: {}
